@@ -1,8 +1,8 @@
 {
   "versionCode": 5,
   "versionName": "1.0.4",
-  "notes": "Desktop v1.0.4: perbaikan logout sendiri. Probe kuota otomatis saat start dimatikan; baca kuota manual dari webview akun aktif yang terlihat; flush cookies sebelum restart/keluar; satu instance saja; klik probe dibatasi blacklist Keluar/Logout/Sign out dan berhenti bila login terdeteksi. Update patch kecil GitHub.",
+  "notes": "Desktop v1.0.4: perbaikan logout sendiri (probe kuota otomatis dimatikan, baca kuota manual akun aktif, flush cookies sebelum restart/keluar, satu instance saja) + Backup/Restore Session terenkripsi password. File backup seperti kunci akun. Update patch kecil GitHub.",
   "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.4/Muse-Multi-Akun-Desktop-Patch-v1.0.4.zip",
-  "patchSize": 295167,
-  "patchSha256": "4dd6caad5c599563d2b4e7dff1a44d5bc4d3dbb97d42a6bef6a95fd75cae4321"
+  "patchSize": 298149,
+  "patchSha256": "e36cf7f4088c09a0230043ddf519fdaa27badb1ce79697dd59c3e6c7a70a503d"
 }
