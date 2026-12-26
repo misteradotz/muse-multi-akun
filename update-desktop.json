@@ -1,1 +1,10 @@
-{"exeUrl":"https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0/Muse-Multi-Akun-Desktop-v1.0-Setup.exe","notes":"Desktop v1.0: multi akun terpisah, grup mention lokal, cek update GitHub.","versionCode":1,"versionName":"1.0","zipUrl":"https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0/Muse-Multi-Akun-Desktop-v1.0-Windows-Portable.zip"}
+{
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "notes": "Desktop v1.0.1: ikon Muse oranye, edit profil nama/foto, tambah akun form, update patch kecil GitHub.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.1/Muse-Multi-Akun-Desktop-Patch-v1.0.1.zip",
+  "patchSize": 290393,
+  "patchSha256": "14005ff5c09b84956652c9edeefb4a0530be0beee2f0196087d7261720d43fec",
+  "exeUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.1/Muse-Multi-Akun-Desktop-v1.0.1-Setup.exe",
+  "zipUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.1/Muse-Multi-Akun-Desktop-v1.0.1-Windows-Portable.zip"
+}
