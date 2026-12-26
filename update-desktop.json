@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "notes": "Desktop v1.0.2: keterangan token/kuota dan tanggal reset di bawah tiap akun, dibaca dari Pengaturan > Umum > Penggunaan tiap profil. Update patch kecil GitHub.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.2/Muse-Multi-Akun-Desktop-Patch-v1.0.2.zip",
-  "patchSize": 293359,
-  "patchSha256": "4cbebc4919c9356a005ed7635a3bd976e642eb1743bd3ee9a8fed4a6191364c5"
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "notes": "Desktop v1.0.3: perbaikan patch tidak tampil (UI patch + restart), keterangan token/kuota di bawah tiap akun. Setelah update, tutup aplikasi total lalu buka lagi. Update patch kecil GitHub.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.3/Muse-Multi-Akun-Desktop-Patch-v1.0.3.zip",
+  "patchSize": 293528,
+  "patchSha256": "771580aee31f11cbe6bb06d4878ccb6b6f35dde0e1e55d7929065fb55934a1c5"
 }
