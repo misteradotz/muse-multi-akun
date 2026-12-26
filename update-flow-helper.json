@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "notes": "Flow Helper Desktop full manual ribbon biru muda, impor folder induk backup Chrome semua akun, perbaikan timestamp cookie besar.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.2/Flow-Helper-Desktop-Patch-v1.0.2.zip",
-  "patchSize": 86623,
-  "patchSha256": "8ff2bc3084f1d9dc9cfefb50b20db74dee7e8c17172869b6eb2e0bb2befd6dca"
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "notes": "Flow Helper Desktop full manual ribbon biru muda, cek update anti-cache manifest + cadangan GitHub API, tampil versi lokal vs manifest.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.3/Flow-Helper-Desktop-Patch-v1.0.3.zip",
+  "patchSize": 86815,
+  "patchSha256": "22639ffe227534c5aa9072a8c106666a933ebcfecddd3dcc8342f4e447d6b875"
 }
