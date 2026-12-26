@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.0.5",
-  "notes": "Desktop v1.0.5: perbaikan error baca kuota (menunggu halaman siap, coba ulang, pesan ramah) + perbaikan logout sendiri (probe kuota otomatis dimatikan, baca kuota manual akun aktif, flush cookies sebelum restart/keluar, satu instance saja) + Backup/Restore Session terenkripsi password. File backup seperti kunci akun. Update patch kecil GitHub.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.5/Muse-Multi-Akun-Desktop-Patch-v1.0.5.zip",
-  "patchSize": 298794,
-  "patchSha256": "dbca346ace3508716037f95b042042c5521f8459e89779a1fa124ed4a464ca1a"
+  "versionCode": 7,
+  "versionName": "1.0.6",
+  "notes": "Desktop v1.0.6: menu File/Edit/View/Window dihapus, sidebar akun bisa disembunyikan/ditampilkan dengan tombol ikon kecil (Ctrl+B) agar tampilan chat lebih luas. Keterangan token, Backup/Restore Session terenkripsi, dan ikon oranye dipertahankan. Update patch kecil GitHub.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.6/Muse-Multi-Akun-Desktop-Patch-v1.0.6.zip",
+  "patchSize": 298873,
+  "patchSha256": "2d3fec50856aa3810fd1074cbf82078d0880acddb860c9666e42bbd55a971f24"
 }
