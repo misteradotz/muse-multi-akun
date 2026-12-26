@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
-  "notes": "Flow Helper Desktop full manual ribbon biru muda, cek update anti-cache manifest + cadangan GitHub API, tampil versi lokal vs manifest.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.3/Flow-Helper-Desktop-Patch-v1.0.3.zip",
-  "patchSize": 86815,
-  "patchSha256": "22639ffe227534c5aa9072a8c106666a933ebcfecddd3dcc8342f4e447d6b875"
+  "versionCode": 7,
+  "versionName": "1.0.4",
+  "notes": "Flow Helper Desktop v1.0.4: tambah akun modal Flow/Gemini, email per profil, tanpa centang Dipakai, restore .mmabak saja, tombol duplikat dihapus, folder hasil unduhan manual langsung tersimpan nama asli tidak menimpa.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.4/Flow-Helper-Desktop-Patch-v1.0.4.zip",
+  "patchSize": 87887,
+  "patchSha256": "2f338554095abfd71be527a3db9a606364a51735bd99fd6444f4edcb61bb8481"
 }
