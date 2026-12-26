@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "notes": "Clay Flow Helper Desktop manual v1.0.0.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.0/Clay-Flow-Helper-Desktop-Patch-v1.0.0.zip",
-  "patchSize": 30285,
-  "patchSha256": "762e04826f2cb57567887a4f5fe62721df8a55a417c8074c801cade9eb11b8a9"
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "notes": "Flow Helper Desktop full manual ribbon biru muda, impor folder induk backup Chrome semua akun, perbaikan timestamp cookie besar.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.2/Flow-Helper-Desktop-Patch-v1.0.2.zip",
+  "patchSize": 86623,
+  "patchSha256": "8ff2bc3084f1d9dc9cfefb50b20db74dee7e8c17172869b6eb2e0bb2befd6dca"
 }
