@@ -1,8 +1,8 @@
 {
   "versionCode": 7,
   "versionName": "1.0.4",
-  "notes": "Flow Helper Desktop v1.0.4: tambah akun modal Flow/Gemini, email per profil, tanpa centang Dipakai, restore .mmabak saja, tombol duplikat dihapus, folder hasil unduhan manual langsung tersimpan nama asli tidak menimpa.",
+  "notes": "Flow Helper Desktop v.1.0.4: tampilan Flow/Gemini besar penuh, Cara pakai di tab Bantuan, bar akun aktif tipis, tombol ribbon sama rata, panel akun bisa disembunyikan, tambah akun Flow/Gemini, email per profil, restore .mmabak, folder hasil unduhan.",
   "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.4/Flow-Helper-Desktop-Patch-v1.0.4.zip",
-  "patchSize": 87887,
-  "patchSha256": "2f338554095abfd71be527a3db9a606364a51735bd99fd6444f4edcb61bb8481"
+  "patchSize": 88239,
+  "patchSha256": "032021780f759d1afb856bce276684324e70a6f177ab0f859dda025bddc805d3"
 }
