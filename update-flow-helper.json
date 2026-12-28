@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.0.7",
-  "notes": "Flow Helper Desktop v.1.0.7: tombol Otomatis selesai generate langsung mengunduh otomatis ke folder hasil dengan nama file dari kolom nama dan menunggu sampai file benar-benar tersimpan (klik unduh yang tidak memicu unduhan dicoba cara langsung; bila tombol unduh hasil tidak terbaca berhenti aman dengan pesan jelas dan nama file tetap siap untuk unduh manual). Backup Sesi: dialog simpan folder langsung muncul setelah password, jendela status tidak hilang, menampilkan berhasil/gagal beserta tombol Buka folder.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.7/Flow-Helper-Desktop-Patch-v1.0.7.zip",
-  "patchSize": 95890,
-  "patchSha256": "79f57fb06011044b95d65373802ebb0c84e93b0e9170ac2fd1f01852224bdff5"
+  "versionCode": 11,
+  "versionName": "1.0.8",
+  "notes": "Flow Helper Desktop v.1.0.8: klik profil membuka tab browser di area utama; beberapa profil bisa terbuka bersamaan sebagai tab, pindah tab tidak menutup halaman profil lain, sesi tiap profil tetap terpisah, tab bisa ditutup tanpa menghapus profil/sesi. Minimize sidebar menjadi rail ikon sempit seperti Muse Multi Akun (tombol/Ctrl+B), area browser lebih lebar, ikon profil di rail bisa diklik untuk membuka tabnya.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.8/Flow-Helper-Desktop-Patch-v1.0.8.zip",
+  "patchSize": 97216,
+  "patchSha256": "136947bc571d8ba3e0c3976be813b88937bad09bbc36822c8dd00dbf394f9a7c"
 }
