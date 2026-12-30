@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.0.7",
-  "notes": "Desktop v1.0.7: hapus cache tanpa logout, backup sesi otomatis terenkripsi ke folder Google Drive tersinkron, perbarui kuota semua akun terlihat satu per satu, deteksi update otomatis saat aplikasi dibuka, penyamaan fitur desktop/Android. Update patch kecil GitHub.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.7/Muse-Multi-Akun-Desktop-Patch-v1.0.7.zip",
-  "patchSize": 29729,
-  "patchSha256": "b71b8f4a63beb9be9bd17408b0f82e4e445b161bf977ee4bdbca4c8a16da4322"
+  "versionCode": 9,
+  "versionName": "1.0.8",
+  "notes": "Desktop v1.0.8: tampilan sidebar kembali seperti v1.0.6, daftar akun selalu terlihat dan area tombol bawah bisa scroll. Perbarui kuota semua akun, backup sesi otomatis, dan bersihkan cache tetap tersedia. Update patch kecil GitHub.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.8/Muse-Multi-Akun-Desktop-Patch-v1.0.8.zip",
+  "patchSize": 27954,
+  "patchSha256": "71c42b292ff15d5dffcc596dd3e637fec2d615e2ed7d553ea7d7d877e9fb0ae7"
 }
