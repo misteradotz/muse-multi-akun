@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "1.0.8",
-  "notes": "Desktop v1.0.8: tampilan sidebar kembali seperti v1.0.6, daftar akun selalu terlihat dan area tombol bawah bisa scroll. Perbarui kuota semua akun, backup sesi otomatis, dan bersihkan cache tetap tersedia. Update patch kecil GitHub.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.8/Muse-Multi-Akun-Desktop-Patch-v1.0.8.zip",
-  "patchSize": 27954,
-  "patchSha256": "71c42b292ff15d5dffcc596dd3e637fec2d615e2ed7d553ea7d7d877e9fb0ae7"
+  "versionCode": 7,
+  "versionName": "1.0.6",
+  "notes": "Desktop v1.0.6: menu File/Edit/View/Window dihapus, sidebar akun bisa disembunyikan/ditampilkan dengan tombol ikon kecil (Ctrl+B) agar tampilan chat lebih luas. Keterangan token, Backup/Restore Session terenkripsi, dan ikon oranye dipertahankan. Update patch kecil GitHub.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.6/Muse-Multi-Akun-Desktop-Patch-v1.0.6.zip",
+  "patchSize": 298873,
+  "patchSha256": "2d3fec50856aa3810fd1074cbf82078d0880acddb860c9666e42bbd55a971f24"
 }
