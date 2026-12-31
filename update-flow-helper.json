@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "1.0.8",
-  "notes": "Flow Helper Desktop v.1.0.8: klik profil membuka tab browser di area utama; beberapa profil bisa terbuka bersamaan sebagai tab, pindah tab tidak menutup halaman profil lain, sesi tiap profil tetap terpisah, tab bisa ditutup tanpa menghapus profil/sesi. Minimize sidebar menjadi rail ikon sempit seperti Muse Multi Akun (tombol/Ctrl+B), area browser lebih lebar, ikon profil di rail bisa diklik untuk membuka tabnya.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.8/Flow-Helper-Desktop-Patch-v1.0.8.zip",
-  "patchSize": 97216,
-  "patchSha256": "136947bc571d8ba3e0c3976be813b88937bad09bbc36822c8dd00dbf394f9a7c"
+  "versionCode": 12,
+  "versionName": "1.0.9",
+  "notes": "Flow Helper Desktop v.1.0.9: antrean otomatis — copas semua prompt, centang Pilih antrean pada akun, Mulai Antrean membagi maksimal 2 scene per akun berjeda 15 detik dan hanya lanjut akun berikutnya setelah file benar-benar tersimpan. Akun 2 kali berhasil ditandai Habis dan centangnya hilang; ada Tandai Habis/Aktifkan lagi per akun dan Reset antrean. Berhenti aman saat login/captcha/kredit habis/tombol tidak terbaca. Generate otomatis satu prompt dan unduh manual tetap jalan. Rollback aman v1.0.8 tersedia di release yang sama bila ada error.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.9/Flow-Helper-Desktop-Patch-v1.0.9.zip",
+  "patchSize": 100414,
+  "patchSha256": "91ca1cf86be914df20974cd7d149fe8c1fe82f848fdce7425cb402f721d59daf"
 }
