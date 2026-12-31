@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "1.0.11",
-  "notes": "Flow Helper Desktop v.1.0.11: panel Antrean Otomatis diperbaiki agar tidak kepotong di jendela pendek — judul dan tombol Mulai/Stop/Reset/Tutup selalu terlihat, isi panel bisa scroll. Hitungan kapasitas diperbaiki: 2 akun antrean 0/2 = kapasitas 4 scene. Antrean lain tetap: paste prompt dipisah ---, maksimal 2 scene per akun berjeda 15 detik, lanjut setelah file tersimpan, Reset, Habis otomatis/manual. Rollback aman v1.0.8 (v3) tersedia di release yang sama bila ada error.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.11/Flow-Helper-Desktop-Patch-v1.0.11.zip",
-  "patchSize": 100723,
-  "patchSha256": "7d5e5c62fa3f9ea7de114e0b62bd92bc67e2081ae5f87deb2f830fffa5cf9819"
+  "versionCode": 15,
+  "versionName": "1.0.12",
+  "notes": "Flow Helper Desktop v.1.0.12: antrean membuka tab akun dan halaman generate Flow otomatis (klik proyek baru bila masih di beranda), pindah tab antar akun sesuai giliran, paste prompt terverifikasi masuk, tombol panah Generate di kanan bawah kotak prompt dideteksi dan diklik, generate diverifikasi benar-benar mulai sebelum lanjut. Bila halaman/login/captcha/tombol tidak terbaca berhenti aman dengan pesan scene/akun. Panel Antrean Otomatis dan kapasitas tetap benar. Rollback aman v1.0.8 (v4) tersedia di release yang sama bila ada error.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.12/Flow-Helper-Desktop-Patch-v1.0.12.zip",
+  "patchSize": 102797,
+  "patchSha256": "c7113bfbbfaf7c450bc28abb1397a7cfa84176020937c4232029e39f0815fb23"
 }
