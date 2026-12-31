@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Multi Akun — Chromebook</title>
+<meta name="theme-color" content="#e86a17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff7f0;--card:#fff;--ink:#2b2118;--mut:#8a7460;--acc:#e86a17;--acc2:#c2530c;--line:#f0ddcb;--ok:#1c7c3c;--warn:#fff3d6;--warnline:#e8c96a}
+body.dark{--bg:#171310;--card:#241d18;--ink:#f3e9df;--mut:#b8a48f;--line:#3d322a;--warn:#3a2f14;--warnline:#8a6d1f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#f07d1e,#d95304);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:10px;background:#fff}
+header h1{font-size:19px;margin:0}header small{opacity:.9}
+header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 12px}
+button:hover{filter:brightness(.97)}button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.pri:hover{background:var(--acc2)}button.sm{padding:4px 9px;font-size:13px}button.danger{color:#c0392b}
+header button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:12px 14px;margin-bottom:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 2px;font-size:17px}.mut{color:var(--mut);font-size:13px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+section h2{margin:0 0 10px;font-size:17px}
+input,textarea,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 3px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.f2{grid-template-columns:1fr}}
+ol{line-height:1.65;padding-left:22px}code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0}.chk input{width:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2118;color:#fff;padding:10px 18px;border-radius:24px;opacity:0;transition:.25s;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{opacity:.95}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+a{color:var(--acc2)}body.dark a{color:#ffa25e}
+</style>
+</head>
+<body>
+<header>
+<img src="icon.svg" alt="">
+<div><h1>Muse Multi Akun</h1><small>Versi Chromebook (HTML/PWA) • v1.0</small></div>
+<div class="sp"></div>
+<button id="btnInstall" hidden>Install aplikasi</button>
+<button id="btnTheme">Tema gelap</button>
+</header>
+<main>
+<div class="warn"><b>Cara sesi tetap terpisah di Chromebook:</b> satu akun Muse = satu <b>user ChromeOS</b>. Di dalam satu user yang sama, semua tab berbagi sesi login, jadi login akun kedua bisa mengganti akun pertama. Buat user ChromeOS untuk tiap akun, install aplikasi ini di tiap user, login Muse yang sesuai di user itu, lalu pindah user dengan <code>Ctrl</code>+<code>Alt</code>+<code>.</code> dan <code>Ctrl</code>+<code>Alt</code>+<code>,</code>. Aplikasi ini tidak menyimpan password atau cookie.</div>
+
+<div class="row" style="margin:0 0 12px">
+<button class="pri" id="btnAdd">+ Tambah akun</button>
+<button id="btnExport">Backup data (JSON)</button>
+<button id="btnImport">Restore data</button>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<span class="mut" id="stat"></span>
+</div>
+
+<div class="grid" id="list"></div>
+<p class="mut" id="empty" hidden>Belum ada akun. Klik “+ Tambah akun”, isi nama akun dan nama user ChromeOS-nya.</p>
+
+<section id="formSec" hidden>
+<h2 id="formTitle">Tambah akun</h2>
+<div class="f2">
+<div><label>Nama akun / asisten</label><input id="fName" placeholder="mis. Friday"></div>
+<div><label>Email login (opsional, hanya pengingat)</label><input id="fEmail" placeholder="nama@email.com"></div>
+<div><label>Nama user ChromeOS untuk akun ini</label><input id="fUser" placeholder="mis. Friday"></div>
+<div><label>Warna penanda</label><input id="fColor" type="color" value="#e86a17" style="height:40px;padding:3px"></div>
+<div><label>Kuota gratis tersisa % (isi manual, opsional)</label><input id="fQuota" type="number" min="0" max="100" placeholder="mis. 53"></div>
+<div><label>Tanggal reset kuota (opsional)</label><input id="fReset" type="date"></div>
+</div>
+<label>Catatan</label><textarea id="fNote" rows="2" placeholder="Catatan bebas"></textarea>
+<div class="row"><button class="pri" id="btnSave">Simpan</button><button id="btnCancel">Batal</button></div>
+</section>
+
+<section>
+<h2>Grup mention lokal</h2>
+<p class="mut">Tulis satu pesan, salin untuk tiap akun, lalu tempel di chat akun itu pada user ChromeOS-nya. Ini broadcast manual, bukan grup live.</p>
+<textarea id="grpMsg" rows="3" placeholder="Tulis pesan untuk semua akun…"></textarea>
+<div id="grpList"></div>
+</section>
+
+<section>
+<h2>Panduan setup Chromebook</h2>
+<ol>
+<li>Di Chromebook, klik jam di kanan bawah → <b>Keluar</b> → <b>Tambahkan orang</b>, buat user ChromeOS baru untuk akun Muse kedua, ketiga, dan seterusnya. Beri nama sesuai akunnya.</li>
+<li>Di tiap user, buka halaman aplikasi ini di Chrome, lalu menu ⋮ → <b>Simpan dan bagikan</b> → <b>Install halaman sebagai aplikasi</b> (atau tombol “Install aplikasi” di atas bila muncul).</li>
+<li>Di tiap user, klik <b>Buka Muse</b> dan login hanya dengan akun Muse milik user itu.</li>
+<li>Pindah antar-akun dengan <code>Ctrl</code>+<code>Alt</code>+<code>.</code> / <code>Ctrl</code>+<code>Alt</code>+<code>,</code>, atau klik jam → foto profil user lain.</li>
+<li>Jangan login akun Muse lain di user yang sama, supaya sesi tidak tertukar.</li>
+<li>Data daftar akun tersimpan otomatis di browser user ini. Pakai <b>Backup data</b> untuk memindahkan daftar ke user/perangkat lain.</li>
+</ol>
+</section>
+</main>
+<footer>created by <a href="https://facebook.com/clayfit" target="_blank" rel="noopener">clayfit</a> • Data hanya tersimpan di perangkat ini</footer>
+<div id="toast"></div>
+<script>
+const KEY='muse-multi-chromebook-v1';
+let S=load();let editId=null,deferredInstall=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{accounts:[],dark:false,grp:''}}catch(e){return{accounts:[],dark:false,grp:''}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Disalin')}catch(e){prompt('Salin manual:',t)}}
+function render(){
+ document.body.classList.toggle('dark',!!S.dark);
+ $('btnTheme').textContent=S.dark?'Tema terang':'Tema gelap';
+ $('stat').textContent=S.accounts.length?S.accounts.length+' akun terdaftar':'';
+ $('empty').hidden=S.accounts.length>0;
+ $('list').innerHTML=S.accounts.map(a=>`
+ <div class="card">
+  <h3><span class="dot" style="background:${esc(a.color||'#e86a17')}"></span>${esc(a.name)}</h3>
+  <div class="mut">${a.email?esc(a.email)+'<br>':''}${a.user?'User ChromeOS: <b>'+esc(a.user)+'</b>':'User ChromeOS belum diisi'}</div>
+  ${a.quota!==''&&a.quota!=null?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,+a.quota||0))}%"></i></div><div class="mut">Kuota gratis tersisa ${esc(a.quota)}%${a.reset?' • reset '+esc(a.reset):''}</div>`:''}
+  ${a.note?`<div class="mut" style="margin-top:6px">${esc(a.note)}</div>`:''}
+  <div class="row">
+   <button class="pri sm" onclick="openMuse()">Buka Muse</button>
+   ${a.email?`<button class="sm" onclick="copyText('${esc(a.email)}','Email disalin')">Salin email</button>`:''}
+   <button class="sm" onclick="editAcct('${a.id}')">Edit</button>
+   <button class="sm danger" onclick="delAcct('${a.id}')">Hapus</button>
+  </div>
+ </div>`).join('');
+ $('grpMsg').value=S.grp||'';
+ $('grpList').innerHTML=S.accounts.map(a=>`
+  <div class="chk"><input type="checkbox" id="g-${a.id}" ${a.grpDone?'checked':''} onchange="grpToggle('${a.id}',this.checked)">
+  <span style="flex:1">@${esc(a.name)} <span class="mut">${a.user?'• user '+esc(a.user):''}</span></span>
+  <button class="sm" onclick="grpCopy('${a.id}')">Salin pesan</button></div>`).join('')||'<p class="mut">Tambah akun dulu.</p>';
+}
+function openMuse(){window.open('https://muse.ai','_blank','noopener')}
+function showForm(a){
+ editId=a?a.id:null;
+ $('formTitle').textContent=a?'Edit akun':'Tambah akun';
+ $('fName').value=a?a.name:'';$('fEmail').value=a?a.email||'':'';$('fUser').value=a?a.user||'':'';
+ $('fColor').value=a?a.color||'#e86a17':'#e86a17';$('fQuota').value=a?a.quota??'':'';
+ $('fReset').value=a?a.reset||'':'';$('fNote').value=a?a.note||'':'';
+ $('formSec').hidden=false;$('formSec').scrollIntoView({behavior:'smooth'});$('fName').focus();
+}
+function editAcct(id){showForm(S.accounts.find(a=>a.id===id))}
+function delAcct(id){const a=S.accounts.find(x=>x.id===id);if(confirm('Hapus akun "'+(a?a.name:'')+'" dari daftar? Sesi login Muse tidak ikut terhapus.')){S.accounts=S.accounts.filter(x=>x.id!==id);save();render();toast('Akun dihapus dari daftar')}}
+function grpToggle(id,v){const a=S.accounts.find(x=>x.id===id);if(a){a.grpDone=v;save()}}
+function grpCopy(id){const a=S.accounts.find(x=>x.id===id);const m=$('grpMsg').value.trim();if(!m){toast('Tulis pesannya dulu');return}copyText('@'+a.name+' '+m,'Pesan untuk '+a.name+' disalin')}
+$('btnAdd').onclick=()=>showForm(null);
+$('btnCancel').onclick=()=>{$('formSec').hidden=true};
+$('btnSave').onclick=()=>{
+ const name=$('fName').value.trim();if(!name){toast('Nama akun wajib diisi');return}
+ const data={name,email:$('fEmail').value.trim(),user:$('fUser').value.trim(),color:$('fColor').value,quota:$('fQuota').value,reset:$('fReset').value,note:$('fNote').value.trim()};
+ if(editId){Object.assign(S.accounts.find(a=>a.id===editId),data)}else{S.accounts.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),grpDone:false,...data})}
+ save();$('formSec').hidden=true;render();toast('Akun tersimpan');
+};
+$('grpMsg').addEventListener('input',e=>{S.grp=e.target.value;save()});
+$('btnTheme').onclick=()=>{S.dark=!S.dark;save();render()};
+$('btnExport').onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:'muse-multi-chromebook',version:1,accounts:S.accounts},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='muse-multi-akun-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('btnImport').onclick=()=>$('fileImport').click();
+$('fileImport').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.accounts))throw 0;S.accounts=d.accounts;save();render();toast('Data berhasil di-restore')})
+ .catch(()=>toast('File backup tidak valid'));
+ e.target.value='';
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('btnInstall').hidden=false});
+$('btnInstall').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('btnInstall').hidden=true}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){toast('Versi baru tersedia — tutup lalu buka lagi aplikasi untuk memakai versi baru')}})})}).catch(()=>{})}
+render();
+</script>
+</body>
+</html>

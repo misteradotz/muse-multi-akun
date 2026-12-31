@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Helper — Chromebook</title>
+<meta name="theme-color" content="#2f6fb2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#eef5fc;--card:#fff;--ink:#17324f;--mut:#6d87a3;--acc:#2f6fb2;--acc2:#245a91;--line:#c9ddef;--ok:#1c7c3c;--warn:#fff3d6;--warnline:#e8c96a;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#3d82c4,#245a91);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:10px;background:#fff}
+header h1{font-size:19px;margin:0}header small{opacity:.9}header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 12px}
+button:hover{filter:brightness(.97)}button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.pri:hover{background:var(--acc2)}button.sm{padding:4px 9px;font-size:13px}button.danger{color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+header button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1080px;margin:0 auto;padding:16px}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:12px 14px;margin-bottom:14px;line-height:1.5}
+.cols{display:grid;grid-template-columns:340px 1fr;gap:14px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+section h2{margin:0 0 10px;font-size:17px}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.acct{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.acct.active{border-color:var(--acc);box-shadow:0 0 0 2px #bcd8f2}
+.acct.off{opacity:.55}.acct b{font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:#e3effb;color:var(--acc2);margin-left:5px}
+.tag.pro{background:#ffe9c9;color:#8a5a00}.tag.off{background:#f6d7d2;color:var(--bad)}
+input,textarea,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#f7fbff;color:var(--ink)}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 3px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.job{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+.job.done{opacity:.55}.job.next{border-color:var(--ok);box-shadow:0 0 0 2px #cdeeda}
+.job pre{white-space:pre-wrap;word-break:break-word;background:#f7fbff;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:13px;max-height:130px;overflow:auto;margin:8px 0 0}
+.st{font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:#e3effb;color:var(--acc2)}
+.st.done{background:#d8f2e1;color:var(--ok)}.st.fail{background:#f6d7d2;color:var(--bad)}
+.bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+ol{line-height:1.65;padding-left:22px}code{background:#f7fbff;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17324f;color:#fff;padding:10px 18px;border-radius:24px;opacity:0;transition:.25s;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{opacity:.95}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+<img src="icon.svg" alt="">
+<div><h1>Flow Helper</h1><small>Versi Chromebook (HTML/PWA) • v1.0</small></div>
+<div class="sp"></div>
+<button id="btnInstall" hidden>Install aplikasi</button>
+</header>
+<main>
+<div class="warn"><b>Batas versi HTML:</b> halaman web biasa tidak boleh mengendalikan situs Flow/Gemini (beda domain), jadi <b>tidak ada auto-paste, auto-generate, atau auto-download</b>, dan backup sesi <code>.mmabak</code> tidak bisa diimpor ke sini. Alur cepatnya: <b>Salin prompt → Buka Flow/Gemini → tempel → Generate → download → Tandai selesai</b>. Ganti akun Google langsung di halaman Flow/Gemini. Data antrean tersimpan otomatis di perangkat ini.</div>
+
+<div class="cols">
+<div>
+<section>
+<h2>Akun Flow / Gemini</h2>
+<div id="acctList"></div>
+<p class="mut" id="acctEmpty" hidden>Belum ada akun. Tambah akun di bawah.</p>
+<label>Nama akun</label><input id="aName" placeholder="mis. Akun 1">
+<label>Email (opsional, pengingat)</label><input id="aEmail" placeholder="nama@gmail.com">
+<div class="f2">
+<div><label>Mode</label><select id="aMode"><option value="flow">Flow</option><option value="gemini">Gemini</option></select></div>
+<div><label>Jenis</label><select id="aKind"><option value="free">Free</option><option value="pro">Pro</option></select></div>
+</div>
+<div class="row"><button class="pri" id="btnAddAcct">+ Tambah akun</button></div>
+<p class="mut">Urutan pakai disarankan: Pro Flow → Pro Gemini → Free. Akun “Kredit habis” dilewati sampai tanggal resetnya.</p>
+</section>
+
+<section>
+<h2>Data</h2>
+<div class="row" style="margin-top:0">
+<button id="btnExport">Backup data (JSON)</button>
+<button id="btnImport">Restore data</button>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+</div>
+<p class="mut">Backup berisi daftar akun (tanpa password/cookie) dan antrean prompt.</p>
+</section>
+</div>
+
+<div>
+<section>
+<h2>Antrean prompt</h2>
+<div class="mut" id="progText"></div>
+<div class="bar"><i id="progBar" style="width:0%"></i></div>
+<div id="jobList"></div>
+<p class="mut" id="jobEmpty" hidden>Antrean kosong. Tambah prompt di bawah.</p>
+<div class="row">
+<button class="sm" id="btnClearDone">Hapus yang selesai</button>
+<button class="sm danger" id="btnClearAll">Kosongkan antrean</button>
+</div>
+</section>
+
+<section>
+<h2>Tambah prompt</h2>
+<div class="f2">
+<div><label>Judul / episode</label><input id="jTitle" placeholder="mis. Garam 3 Kali"></div>
+<div><label>Scene</label><input id="jScene" placeholder="mis. 1"></div>
+</div>
+<label>Prompt</label><textarea id="jPrompt" rows="5" placeholder="Tempel prompt di sini…"></textarea>
+<label>Nama file hasil (opsional)</label><input id="jFile" placeholder="mis. 1.mp4">
+<div class="row"><button class="pri" id="btnAddJob">+ Masuk antrean</button></div>
+<label style="margin-top:16px">Tambah banyak sekaligus — pisahkan tiap prompt dengan baris <code>---</code></label>
+<textarea id="jBulk" rows="5" placeholder="Prompt scene 1…&#10;---&#10;Prompt scene 2…"></textarea>
+<div class="row"><button id="btnBulk">Masukkan semua ke antrean</button></div>
+</section>
+
+<section>
+<h2>Cara pakai di Chromebook</h2>
+<ol>
+<li>Install aplikasi ini: menu ⋮ Chrome → <b>Simpan dan bagikan</b> → <b>Install halaman sebagai aplikasi</b>.</li>
+<li>Pilih akun aktif di kiri, klik <b>Buka Flow/Gemini</b>, pastikan akun Google yang login di sana sesuai.</li>
+<li>Di antrean, job berikutnya ditandai hijau. Klik <b>Salin prompt</b>, tempel di Flow/Gemini, klik Generate.</li>
+<li>Setelah hasil jadi, download, beri nama sesuai “nama file hasil”, upload ke folder Drive episode.</li>
+<li>Kembali ke sini, klik <b>Tandai selesai</b>. Hitungan generate akun aktif bertambah dan job berikutnya siap.</li>
+<li>Kalau kredit habis, klik <b>Kredit habis</b> pada akun itu dan isi tanggal resetnya, lalu ganti akun aktif.</li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<footer>created by <a href="https://facebook.com/clayfit" target="_blank" rel="noopener">clayfit</a> • Data hanya tersimpan di perangkat ini</footer>
+<div id="toast"></div>
+<script>
+const KEY='flow-helper-chromebook-v1';
+const SITES={flow:'https://labs.google/fx/tools/flow',gemini:'https://gemini.google.com/app'};
+let S=load();let deferredInstall=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.accounts)&&Array.isArray(d.jobs))return d}catch(e){}return{accounts:[],jobs:[],activeId:null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Disalin')}catch(e){prompt('Salin manual:',t)}}
+function acctOff(a){return a.creditOff&&(!a.reset||new Date(a.reset+'T23:59:59')>new Date())}
+function active(){return S.accounts.find(a=>a.id===S.activeId)||null}
+function sortAccounts(){const rank=a=>(a.kind==='pro'?0:2)+(a.mode==='gemini'?1:0);S.accounts.sort((x,y)=>rank(x)-rank(y)||x.name.localeCompare(y.name))}
+function render(){
+ sortAccounts();
+ if(!active()&&S.accounts.length)S.activeId=(S.accounts.find(a=>!acctOff(a))||S.accounts[0]).id;
+ $('acctEmpty').hidden=S.accounts.length>0;
+ $('acctList').innerHTML=S.accounts.map(a=>{const off=acctOff(a);return`
+ <div class="acct ${a.id===S.activeId?'active':''} ${off?'off':''}">
+  <b>${esc(a.name)}</b><span class="tag">${a.mode==='flow'?'Flow':'Gemini'}</span><span class="tag ${a.kind==='pro'?'pro':''}">${a.kind==='pro'?'Pro':'Free'}</span>${off?'<span class="tag off">Kredit habis</span>':''}
+  <div class="mut">${a.email?esc(a.email)+'<br>':''}Generate tercatat: ${a.count||0}${off&&a.reset?' • reset '+esc(a.reset):''}</div>
+  <div class="row">
+   <button class="sm ${a.id===S.activeId?'pri':''}" onclick="setActive('${a.id}')">${a.id===S.activeId?'Akun aktif':'Pakai akun ini'}</button>
+   <button class="sm" onclick="openSite('${a.id}')">Buka ${a.mode==='flow'?'Flow':'Gemini'}</button>
+   <button class="sm" onclick="toggleCredit('${a.id}')">${off?'Kredit kembali':'Kredit habis'}</button>
+   <button class="sm danger" onclick="delAcct('${a.id}')">Hapus</button>
+  </div>
+ </div>`}).join('');
+ const total=S.jobs.length,done=S.jobs.filter(j=>j.status==='done').length;
+ $('progText').textContent=total?done+' dari '+total+' prompt selesai':'';
+ $('progBar').style.width=total?(done/total*100)+'%':'0%';
+ $('jobEmpty').hidden=total>0;
+ const nextId=(S.jobs.find(j=>j.status!=='done')||{}).id;
+ $('jobList').innerHTML=S.jobs.map((j,i)=>`
+ <div class="job ${j.status==='done'?'done':''} ${j.id===nextId?'next':''}">
+  <b>${i+1}. ${esc(j.title||'Tanpa judul')}${j.scene?' — Scene '+esc(j.scene):''}</b>
+  <span class="st ${j.status==='done'?'done':j.status==='fail'?'fail':''}">${j.status==='done'?'Selesai':j.status==='fail'?'Gagal':'Menunggu'}</span>
+  ${j.id===nextId?'<span class="st done">Berikutnya</span>':''}
+  ${j.file?`<div class="mut">File hasil: <code>${esc(j.file)}</code></div>`:''}
+  ${j.acctName?`<div class="mut">Dikerjakan akun: ${esc(j.acctName)}</div>`:''}
+  <pre>${esc(j.prompt)}</pre>
+  <div class="row">
+   <button class="pri sm" onclick="copyJob('${j.id}')">Salin prompt</button>
+   ${j.file?`<button class="sm" onclick="copyText('${esc(j.file)}','Nama file disalin')">Salin nama file</button>`:''}
+   ${j.status!=='done'?`<button class="sm" onclick="doneJob('${j.id}')">Tandai selesai</button>
+   <button class="sm" onclick="failJob('${j.id}')">Gagal</button>`
+   :`<button class="sm" onclick="undoJob('${j.id}')">Batalkan selesai</button>`}
+   <button class="sm danger" onclick="delJob('${j.id}')">Hapus</button>
+  </div>
+ </div>`).join('');
+}
+function setActive(id){S.activeId=id;save();render()}
+function openSite(id){const a=S.accounts.find(x=>x.id===id);if(!a)return;S.activeId=id;save();render();window.open(SITES[a.mode]||SITES.flow,'_blank','noopener')}
+function toggleCredit(id){const a=S.accounts.find(x=>x.id===id);if(!a)return;
+ if(acctOff(a)){a.creditOff=false;a.reset=''}
+ else{a.creditOff=true;const r=prompt('Kredit habis. Tanggal reset (YYYY-MM-DD), kosongkan bila tidak tahu:','');a.reset=(r||'').trim()}
+ save();render()}
+function delAcct(id){const a=S.accounts.find(x=>x.id===id);if(confirm('Hapus akun "'+(a?a.name:'')+'" dari daftar?')){S.accounts=S.accounts.filter(x=>x.id!==id);if(S.activeId===id)S.activeId=null;save();render()}}
+function copyJob(id){const j=S.jobs.find(x=>x.id===id);if(j)copyText(j.prompt,'Prompt disalin — tempel di Flow/Gemini')}
+function doneJob(id){const j=S.jobs.find(x=>x.id===id);if(!j)return;j.status='done';const a=active();if(a){a.count=(a.count||0)+1;j.acctName=a.name}save();render();toast('Selesai. Job berikutnya siap.')}
+function failJob(id){const j=S.jobs.find(x=>x.id===id);if(j){j.status='fail';save();render()}}
+function undoJob(id){const j=S.jobs.find(x=>x.id===id);if(j){j.status='wait';save();render()}}
+function delJob(id){S.jobs=S.jobs.filter(x=>x.id!==id);save();render()}
+$('btnAddAcct').onclick=()=>{
+ const name=$('aName').value.trim();if(!name){toast('Nama akun wajib diisi');return}
+ const a={id:uid(),name,email:$('aEmail').value.trim(),mode:$('aMode').value,kind:$('aKind').value,count:0,creditOff:false,reset:''};
+ S.accounts.push(a);S.activeId=a.id;$('aName').value='';$('aEmail').value='';save();render();toast('Akun ditambah');
+};
+$('btnAddJob').onclick=()=>{
+ const p=$('jPrompt').value.trim();if(!p){toast('Prompt masih kosong');return}
+ S.jobs.push({id:uid(),title:$('jTitle').value.trim(),scene:$('jScene').value.trim(),prompt:p,file:$('jFile').value.trim(),status:'wait',acctName:''});
+ $('jPrompt').value='';$('jFile').value='';
+ const sc=parseInt($('jScene').value,10);if(!isNaN(sc))$('jScene').value=String(sc+1);
+ save();render();toast('Masuk antrean');
+};
+$('btnBulk').onclick=()=>{
+ const parts=$('jBulk').value.split(/^\s*---\s*$/m).map(s=>s.trim()).filter(Boolean);
+ if(!parts.length){toast('Tidak ada prompt');return}
+ const title=$('jTitle').value.trim();let sc=parseInt($('jScene').value,10);if(isNaN(sc))sc=1;
+ parts.forEach(p=>{S.jobs.push({id:uid(),title,scene:String(sc),prompt:p,file:sc+'.mp4',status:'wait',acctName:''});sc++});
+ $('jBulk').value='';$('jScene').value=String(sc);save();render();toast(parts.length+' prompt masuk antrean');
+};
+$('btnClearDone').onclick=()=>{S.jobs=S.jobs.filter(j=>j.status!=='done');save();render()};
+$('btnClearAll').onclick=()=>{if(confirm('Kosongkan semua antrean prompt?')){S.jobs=[];save();render()}};
+$('btnExport').onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:'flow-helper-chromebook',version:1,accounts:S.accounts,jobs:S.jobs,activeId:S.activeId},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='flow-helper-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('btnImport').onclick=()=>$('fileImport').click();
+$('fileImport').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.accounts)||!Array.isArray(d.jobs))throw 0;
+  S={accounts:d.accounts,jobs:d.jobs,activeId:d.activeId||null};save();render();toast('Data berhasil di-restore')})
+ .catch(()=>toast('File backup tidak valid. Backup sesi .mmabak tidak bisa diimpor ke versi HTML.'));
+ e.target.value='';
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('btnInstall').hidden=false});
+$('btnInstall').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('btnInstall').hidden=true}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){toast('Versi baru tersedia — tutup lalu buka lagi aplikasi untuk memakai versi baru')}})})}).catch(()=>{})}
+render();
+</script>
+</body>
+</html>
