@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "1.0.9",
-  "notes": "Flow Helper Desktop v.1.0.9: antrean otomatis — copas semua prompt, centang Pilih antrean pada akun, Mulai Antrean membagi maksimal 2 scene per akun berjeda 15 detik dan hanya lanjut akun berikutnya setelah file benar-benar tersimpan. Akun 2 kali berhasil ditandai Habis dan centangnya hilang; ada Tandai Habis/Aktifkan lagi per akun dan Reset antrean. Berhenti aman saat login/captcha/kredit habis/tombol tidak terbaca. Generate otomatis satu prompt dan unduh manual tetap jalan. Rollback aman v1.0.8 tersedia di release yang sama bila ada error.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.9/Flow-Helper-Desktop-Patch-v1.0.9.zip",
-  "patchSize": 100414,
-  "patchSha256": "91ca1cf86be914df20974cd7d149fe8c1fe82f848fdce7425cb402f721d59daf"
+  "versionCode": 13,
+  "versionName": "1.0.10",
+  "notes": "Flow Helper Desktop v.1.0.10: tombol Generate otomatis diganti penuh menjadi panel Antrean Otomatis — paste semua prompt dipisah baris ---, centang akun di panel, pilih folder hasil, klik Mulai. Maksimal 2 scene per akun berjeda 15 detik, lanjut akun berikutnya hanya setelah file benar-benar tersimpan. Akun 2 kali berhasil ditandai Habis dan centangnya hilang; ada Tandai Habis/Aktifkan lagi per akun dan Reset antrean. Berhenti aman saat login/captcha/kredit habis/tombol tidak terbaca. Generate/unduh manual di jendela Flow tetap jalan. Rollback aman v1.0.8 (v2) tersedia di release yang sama bila ada error.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.10/Flow-Helper-Desktop-Patch-v1.0.10.zip",
+  "patchSize": 100547,
+  "patchSha256": "a9e42a8e6293da9e9fe201e7ed9cae86b9c646690820389d1283992931cb86a6"
 }
