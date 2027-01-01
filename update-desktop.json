@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.0.6",
-  "notes": "Rollback aman ke tampilan dan perilaku Desktop v1.0.6. Pengguna v1.0.7/v1.0.8 yang daftar akunnya hilang atau tombol bawah tidak bisa diklik ditawari update rollback ini. Kode versi internal dinaikkan agar patch lama tidak menimpa balik.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.9-rollback/Muse-Multi-Akun-Desktop-Rollback-v1.0.6.zip",
-  "patchSize": 298894,
-  "patchSha256": "79b2be7aec1de1158cda6072a32faa9d073a2aebc03a046b7a3381fde8978f9f"
+  "versionCode": 11,
+  "versionName": "1.0.10",
+  "notes": "Muse Multi Akun Desktop v1.0.10 dari basis normal v1.0.6, hanya perbaikan Restore .mmabak: picker menampilkan *.mmabak/*.mbackup dan Semua file, validasi dari isi/header, backup desktop lama dan Android MMAB1/MMAB2 diterima, pesan error membedakan backup Flow Helper, password salah, file rusak/bukan backup. Tidak menghidupkan fitur desktop baru yang dibatalkan. Rollback v1.0.6 kode12 siap.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/desktop-v1.0.10/Muse-Multi-Akun-Desktop-Patch-v1.0.10.zip",
+  "patchSize": 301011,
+  "patchSha256": "2b53c09c875f078c06ca6059cc4f14dab9edf4c2d2afe7ffe46cb56a6eb103d7"
 }
