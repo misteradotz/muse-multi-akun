@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "1.0.13",
-  "notes": "Flow Helper Desktop v.1.0.13 (timpa versi sama): panel Antrean Otomatis kini menampilkan progres hidup (bar progres, Scene N dari M, akun aktif, status per scene menunggu/generate/menunggu unduh/tersimpan/gagal/dijeda/dihentikan, hitung mundur jeda 15 detik) dan tombol Pause/Lanjut serta Stop yang bekerja di tengah antrean. Unduh otomatis hanya dicoba sekali bila tombol unduh jelas terbaca; bila tidak terbaca/tidak memicu, aplikasi tidak memaksa/menebak klik, status menjadi Menunggu unduh manual dan antrean menunggu file masuk folder hasil sebelum lanjut. Alur tetap: Riyadi membuka tab dan klik New Project sendiri, antrean pindah tab otomatis, maks 2 scene per akun, Reset / Aktifkan Semua, tab profil selalu bisa diklik manual. Rollback v1.0.8 (v5) di release yang sama. Catatan: karena timpa versi sama, aplikasi yang sudah v1.0.13 mungkin tidak ditawari update otomatis; unduh patch manual dari release.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.13/Flow-Helper-Desktop-Patch-v1.0.13.zip",
-  "patchSize": 104621,
-  "patchSha256": "69a36d6f6c80e4bb3fadc6f943dd221a9c5152591a731a6a87278151c96a7df4"
+  "versionCode": 17,
+  "versionName": "1.0.14",
+  "notes": "Flow Helper Desktop v.1.0.14: tombol Reset / Aktifkan Semua diperbaiki. Akun yang selesai 2 scene kini cukup disable abu-abu tanpa label tambahan. Sekali klik Reset semua akun kembali normal dan bisa dicentang, centang pilihan antrean dibersihkan, hitungan terpakai kembali 0, tampilan langsung berubah tanpa restart dan tersimpan. Bila antrean sedang berjalan/menunggu unduh manual, Reset menghentikannya dulu dengan aman lalu mereset, statusnya terlihat di panel. Jeda antar generate dalam akun yang sama kini 10 detik, hitung mundur progres mengikuti 10 detik. Progres, Pause/Lanjut, Stop, dan unduh manual tanpa dipaksa tetap. Rollback v1.0.8 (v6) di release yang sama bila ada error.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.14/Flow-Helper-Desktop-Patch-v1.0.14.zip",
+  "patchSize": 105156,
+  "patchSha256": "e62501c3b1928976843bb62cdb9617736177c7a6cdfcc88b8df0a2c0a859b98a"
 }
