@@ -1,8 +1,8 @@
 {
   "versionCode": 16,
   "versionName": "1.0.13",
-  "notes": "Flow Helper Desktop v.1.0.13: alur antrean final. Riyadi membuka semua tab akun dan klik New Project sendiri menyiapkan area kerja; antrean tidak membuka/navigasi halaman sendiri, hanya pindah tab otomatis sesuai giliran, paste prompt terverifikasi, klik Generate, maksimal 2 scene per akun berjeda, lanjut setelah file tersimpan. Tab profil selalu bisa diklik manual. Tombol Tandai Habis manual dan hitungan 0/2 dihapus; keterangan Habis otomatis setelah 2 kali berhasil. Satu tombol Reset / Aktifkan Semua menghapus Habis, mengaktifkan semua akun, membersihkan centang. Unduh otomatis dicoba; bila tidak terbaca, klik Download manual dan antrean menunggu file masuk folder hasil. Tab belum disiapkan/login/captcha berhenti aman menyebut akun. Rollback v1.0.8 (v5) di release yang sama.",
+  "notes": "Flow Helper Desktop v.1.0.13 (timpa versi sama): panel Antrean Otomatis kini menampilkan progres hidup (bar progres, Scene N dari M, akun aktif, status per scene menunggu/generate/menunggu unduh/tersimpan/gagal/dijeda/dihentikan, hitung mundur jeda 15 detik) dan tombol Pause/Lanjut serta Stop yang bekerja di tengah antrean. Unduh otomatis hanya dicoba sekali bila tombol unduh jelas terbaca; bila tidak terbaca/tidak memicu, aplikasi tidak memaksa/menebak klik, status menjadi Menunggu unduh manual dan antrean menunggu file masuk folder hasil sebelum lanjut. Alur tetap: Riyadi membuka tab dan klik New Project sendiri, antrean pindah tab otomatis, maks 2 scene per akun, Reset / Aktifkan Semua, tab profil selalu bisa diklik manual. Rollback v1.0.8 (v5) di release yang sama. Catatan: karena timpa versi sama, aplikasi yang sudah v1.0.13 mungkin tidak ditawari update otomatis; unduh patch manual dari release.",
   "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.13/Flow-Helper-Desktop-Patch-v1.0.13.zip",
-  "patchSize": 102880,
-  "patchSha256": "79327ef3df0bc8b95ff18662cbfdc9196cf019e418d309fa05c0b653b3fbec31"
+  "patchSize": 104621,
+  "patchSha256": "69a36d6f6c80e4bb3fadc6f943dd221a9c5152591a731a6a87278151c96a7df4"
 }
