@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "1.0.14",
-  "notes": "Flow Helper Desktop v.1.0.14: tombol Reset / Aktifkan Semua diperbaiki. Akun yang selesai 2 scene kini cukup disable abu-abu tanpa label tambahan. Sekali klik Reset semua akun kembali normal dan bisa dicentang, centang pilihan antrean dibersihkan, hitungan terpakai kembali 0, tampilan langsung berubah tanpa restart dan tersimpan. Bila antrean sedang berjalan/menunggu unduh manual, Reset menghentikannya dulu dengan aman lalu mereset, statusnya terlihat di panel. Jeda antar generate dalam akun yang sama kini 10 detik, hitung mundur progres mengikuti 10 detik. Progres, Pause/Lanjut, Stop, dan unduh manual tanpa dipaksa tetap. Rollback v1.0.8 (v6) di release yang sama bila ada error.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.14/Flow-Helper-Desktop-Patch-v1.0.14.zip",
-  "patchSize": 105156,
-  "patchSha256": "e62501c3b1928976843bb62cdb9617736177c7a6cdfcc88b8df0a2c0a859b98a"
+  "versionCode": 18,
+  "versionName": "1.0.15",
+  "notes": "Flow Helper Desktop v.1.0.15: file picker Restore .mmabak kini menampilkan *.mmabak/*.mbackup dan Semua file, jadi backup tanpa ekstensi atau ekstensi ganda tetap bisa dipilih dan divalidasi dari isi/header. Pesan error dibedakan: backup Muse Multi Akun, password salah, file rusak/bukan backup, format belum didukung. Backup Flow Helper versi lama tetap diterima. Rollback v1.0.8 (v7) di release yang sama.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.15/Flow-Helper-Desktop-Patch-v1.0.15.zip",
+  "patchSize": 107060,
+  "patchSha256": "5cc83a82877e09559c1b96e3720a245ecd33ff2efeba211dd2821f53d546aba0"
 }
