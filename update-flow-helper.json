@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "1.0.12",
-  "notes": "Flow Helper Desktop v.1.0.12: antrean membuka tab akun dan halaman generate Flow otomatis (klik proyek baru bila masih di beranda), pindah tab antar akun sesuai giliran, paste prompt terverifikasi masuk, tombol panah Generate di kanan bawah kotak prompt dideteksi dan diklik, generate diverifikasi benar-benar mulai sebelum lanjut. Bila halaman/login/captcha/tombol tidak terbaca berhenti aman dengan pesan scene/akun. Panel Antrean Otomatis dan kapasitas tetap benar. Rollback aman v1.0.8 (v4) tersedia di release yang sama bila ada error.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.12/Flow-Helper-Desktop-Patch-v1.0.12.zip",
-  "patchSize": 102797,
-  "patchSha256": "c7113bfbbfaf7c450bc28abb1397a7cfa84176020937c4232029e39f0815fb23"
+  "versionCode": 16,
+  "versionName": "1.0.13",
+  "notes": "Flow Helper Desktop v.1.0.13: alur antrean final. Riyadi membuka semua tab akun dan klik New Project sendiri menyiapkan area kerja; antrean tidak membuka/navigasi halaman sendiri, hanya pindah tab otomatis sesuai giliran, paste prompt terverifikasi, klik Generate, maksimal 2 scene per akun berjeda, lanjut setelah file tersimpan. Tab profil selalu bisa diklik manual. Tombol Tandai Habis manual dan hitungan 0/2 dihapus; keterangan Habis otomatis setelah 2 kali berhasil. Satu tombol Reset / Aktifkan Semua menghapus Habis, mengaktifkan semua akun, membersihkan centang. Unduh otomatis dicoba; bila tidak terbaca, klik Download manual dan antrean menunggu file masuk folder hasil. Tab belum disiapkan/login/captcha berhenti aman menyebut akun. Rollback v1.0.8 (v5) di release yang sama.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.13/Flow-Helper-Desktop-Patch-v1.0.13.zip",
+  "patchSize": 102880,
+  "patchSha256": "79327ef3df0bc8b95ff18662cbfdc9196cf019e418d309fa05c0b653b3fbec31"
 }
