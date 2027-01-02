@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "1.0.17",
-  "notes": "Flow Helper Desktop v.1.0.17: generate gagal kartu aktivitas tidak biasa antrean berhenti total, sekarang ada tombol Refresh tab akun ini (refresh tab akun gagal saja, sekali per kegagalan, tidak otomatis berulang) lalu Coba lagi scene ini di akun yang sama; bila masih gagal Skip akun ini lanjut akun berikutnya / tambah akun cadangan tengah antrean tetap bisa. Unduh otomatis dibedakan per mode: Flow titik tiga kartu -> Unduh -> 720p; Gemini tombol unduh/download pada hasil video di chat Gemini, bukan titik tiga Flow, resolusi mengikuti hasil Gemini; langkah tidak terbaca berhenti aman sebut langkahnya, unduh manual antrean menunggu file nama scene di folder hasil. Rollback v1.0.16 di release yang sama. Sesi aman, jangan uninstall.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.17/Flow-Helper-Desktop-Patch-v1.0.17.zip",
-  "patchSize": 112311,
-  "patchSha256": "ceacbff4adcc6357327e8c5a4c10aa0a9d142a226f367ba9a8a36c7841b3a763"
+  "versionCode": 21,
+  "versionName": "1.0.18",
+  "notes": "Flow Helper Desktop v.1.0.18: batas scene antrean per akun sekarang bisa diatur lewat Edit akun (kolom Batas scene antrean per akun). Default Gemini maksimal 5 scene per akun, Flow 2 scene; mode lain mengikuti nilai yang diatur. Akun lama otomatis memakai default modenya tanpa perlu edit. Kapasitas antrean, sticky selesai satu akun baru pindah, disable abu-abu setelah mencapai batas, skip/tambah akun cadangan tengah antrean, Refresh tab akun, dan unduh per mode (Flow titik tiga -> Download -> 720p; Gemini tombol Download video) semua mengikuti batas baru. Rollback v1.0.17 di release yang sama. Sesi aman, jangan uninstall.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.18/Flow-Helper-Desktop-Patch-v1.0.18.zip",
+  "patchSize": 112664,
+  "patchSha256": "147cb2d3472cadb32da10b273b4c3c7a60e326ce9d9b046db9546689b48d0f68"
 }
