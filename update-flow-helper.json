@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "1.0.16",
-  "notes": "Flow Helper Desktop v.1.0.16: jeda antar generate 3 detik. Generate gagal kartu aktivitas tidak biasa: antrean berhenti total tidak retry, tampil scene/akun gagal+sisa+kapasitas, tombol Skip akun ini lanjut akun berikutnya, centang akun cadangan bisa ditambah di tengah antrean tanpa membatalkan, lanjut scene yang gagal, scene tersimpan tidak hilang. Unduh otomatis diperbaiki titik tiga -> Unduh -> 720p, nama nomor scene, verifikasi file; langkah tidak terbaca berhenti aman sebut langkahnya, unduh manual antrean menunggu. Mode Gemini video: akun sama bisa dibuka lebih dari 1 tab lewat tombol + Tab (sesi sama, tab profil tetap bisa diklik manual), tiap scene chat baru terpisah agar video tidak gabung, antrean menyelesaikan jatah 1 akun dulu baru pindah akun berikutnya; mode Flow tetap. Rollback v1.0.15 di release yang sama. Sesi aman, jangan uninstall.",
-  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.16/Flow-Helper-Desktop-Patch-v1.0.16.zip",
-  "patchSize": 110205,
-  "patchSha256": "810502b0c741869b5993ee991ce6de2c877534d1b5cbd9e2491a43eef1b1b352"
+  "versionCode": 20,
+  "versionName": "1.0.17",
+  "notes": "Flow Helper Desktop v.1.0.17: generate gagal kartu aktivitas tidak biasa antrean berhenti total, sekarang ada tombol Refresh tab akun ini (refresh tab akun gagal saja, sekali per kegagalan, tidak otomatis berulang) lalu Coba lagi scene ini di akun yang sama; bila masih gagal Skip akun ini lanjut akun berikutnya / tambah akun cadangan tengah antrean tetap bisa. Unduh otomatis dibedakan per mode: Flow titik tiga kartu -> Unduh -> 720p; Gemini tombol unduh/download pada hasil video di chat Gemini, bukan titik tiga Flow, resolusi mengikuti hasil Gemini; langkah tidak terbaca berhenti aman sebut langkahnya, unduh manual antrean menunggu file nama scene di folder hasil. Rollback v1.0.16 di release yang sama. Sesi aman, jangan uninstall.",
+  "patchUrl": "https://github.com/misteradotz/muse-multi-akun/releases/download/flow-helper-v1.0.17/Flow-Helper-Desktop-Patch-v1.0.17.zip",
+  "patchSize": 112311,
+  "patchSha256": "ceacbff4adcc6357327e8c5a4c10aa0a9d142a226f367ba9a8a36c7841b3a763"
 }
